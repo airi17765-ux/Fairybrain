@@ -1,23 +1,13 @@
 {
-"name": "FairyBrain",
-"short_name": "FairyBrain",
-"description": "Your little magical corner of the universe",
-"start_url": "./",
-"scope": "./",
-"display": "standalone",
-"orientation": "portrait",
-"background_color": "#fff0fa",
-"theme_color": "#f7c6e8",
-"icons": [
-{
-"src": "icon-192.png",
-"sizes": "192x192",
-"type": "image/png"
-},
-{
-"src": "icon-512.png",
-"sizes": "512x512",
-"type": "image/png"
-}
-]
+  "background_color": "#762525",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "FairyBrain",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "FairyBrain",
+  "start_url": "/",
+  "theme_color": "#bc4b9b",
+  "id": "https://airi17765-ux.github.io/Fairybrain/",
+  "description": "A whimsical fae , your daily companion"
 }

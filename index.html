@@ -1,0 +1,772 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5e6ff">
+<title>FairyBrain ✨</title>
+
+<style>
+:root {
+  --pink:#ffd9ed;
+  --purple:#dbc9ff;
+  --lavender:#f1eaff;
+  --dark:#55416f;
+  --white:#fffaff;
+  --green:#d9f5df;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  background:linear-gradient(145deg,#fff0f8,#eee7ff,#e7f8ff);
+  color:var(--dark);
+  min-height:100vh;
+}
+
+header {
+  text-align:center;
+  padding:25px 12px 15px;
+}
+
+header h1 {
+  font-size:35px;
+  margin:5px;
+}
+
+header p { margin:5px; }
+
+.stars {
+  background:white;
+  display:inline-block;
+  padding:9px 18px;
+  border-radius:30px;
+  margin-top:12px;
+  box-shadow:0 3px 12px #d7c5e9;
+  font-weight:bold;
+}
+
+nav {
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:12px;
+  position:sticky;
+  top:0;
+  background:#fff8ffed;
+  z-index:5;
+}
+
+nav button {
+  flex-shrink:0;
+  border:0;
+  background:#eadcff;
+  color:#59436f;
+  padding:11px 15px;
+  border-radius:22px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+nav button.active {
+  background:#bd9df5;
+  color:white;
+}
+
+main {
+  max-width:850px;
+  margin:auto;
+  padding:14px;
+}
+
+.page { display:none; }
+.page.active { display:block; }
+
+.card {
+  background:#ffffffdb;
+  padding:19px;
+  border-radius:23px;
+  margin-bottom:16px;
+  box-shadow:0 5px 18px #bda9d52b;
+}
+
+h2 { margin-top:0; }
+
+h3 { color:#9675c4; }
+
+button, input, textarea, select {
+  font:inherit;
+}
+
+.action {
+  border:0;
+  padding:11px 17px;
+  border-radius:18px;
+  background:#e5d5ff;
+  color:#59436f;
+  font-weight:bold;
+  margin:5px 3px;
+  cursor:pointer;
+}
+
+.action:hover { background:#d4bdff; }
+
+input, textarea, select {
+  width:100%;
+  padding:12px;
+  border:2px solid #eadcff;
+  border-radius:13px;
+  background:#fffaff;
+  color:#59436f;
+  margin:7px 0;
+}
+
+textarea { min-height:100px; resize:vertical; }
+
+.lumi {
+  background:linear-gradient(135deg,#ffe1f0,#e6dcff);
+  text-align:center;
+}
+
+.fairy {
+  font-size:75px;
+  animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-9px); }
+}
+
+.result {
+  background:#f7efff;
+  padding:13px;
+  border-radius:15px;
+  margin-top:12px;
+  min-height:35px;
+  line-height:1.6;
+}
+
+.task {
+  background:#f7efff;
+  padding:12px;
+  border-radius:14px;
+  margin:8px 0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.task input { width:auto; margin:0; }
+
+.task.done span {
+  text-decoration:line-through;
+  opacity:.55;
+}
+
+.timer {
+  font-size:55px;
+  font-weight:bold;
+  text-align:center;
+  padding:15px;
+  color:#9675c4;
+}
+
+.garden {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  justify-content:center;
+  background:#eaffed;
+  border-radius:18px;
+  padding:18px;
+  min-height:125px;
+}
+
+.flower { font-size:38px; }
+
+.progress {
+  height:13px;
+  background:#eee2fa;
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px 0;
+}
+
+.progress div {
+  height:100%;
+  background:linear-gradient(90deg,#e8a9e9,#a98af3);
+  width:0%;
+  transition:width .3s;
+}
+
+.small { font-size:13px; opacity:.75; }
+
+footer {
+  text-align:center;
+  padding:25px;
+  opacity:.7;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🧚 FairyBrain ✨</h1>
+  <p>Your little magical corner of productivity!</p>
+  <div class="stars">⭐ <span id="starCount">0</span> Magic Stars</div>
+</header>
+
+<nav>
+  <button class="active" onclick="showPage('home',this)">🏡 Home</button>
+  <button onclick="showPage('quests',this)">📖 Quest Book</button>
+  <button onclick="showPage('focus',this)">⏳ Focus</button>
+  <button onclick="showPage('cloud',this)">☁️ Brain Cloud</button>
+  <button onclick="showPage('garden',this)">🌸 Garden</button>
+  <button onclick="showPage('planner',this)">📅 Planner</button>
+  <button onclick="showPage('games',this)">🎮 Activities</button>
+</nav>
+
+<main>
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+
+<div class="card lumi">
+  <div class="fairy">🧚🏻‍♀️</div>
+  <h2>Hi, magical human!</h2>
+  <h3>I'm Lumi 💜</h3>
+  <p>Your sweet, playful and slightly mischievous fairy assistant.</p>
+  <p id="greeting">Ready to sprinkle some magic on today?</p>
+  <button class="action" onclick="lumiGreeting()">Talk to Lumi ✨</button>
+  <div class="result" id="lumiMessage">
+    Psst... I've got a feeling today is going to be magical!
+  </div>
+</div>
+
+<div class="card">
+  <h2>🌟 Your Magical Progress</h2>
+  <p>Stars collected: <b id="homeStars">0</b></p>
+  <p>Completed quests: <b id="homeQuests">0</b></p>
+  <p>Garden flowers: <b id="homeFlowers">0</b></p>
+  <div class="progress"><div id="homeProgress"></div></div>
+  <p class="small">Every little achievement counts!</p>
+</div>
+
+<div class="card">
+  <h2>💌 A Little Reminder</h2>
+  <p id="dailyQuote">You don't have to do everything at once. One little step is enough.</p>
+  <button class="action" onclick="newQuote()">New reminder ✨</button>
+</div>
+
+</section>
+
+<!-- QUEST BOOK -->
+
+<section id="quests" class="page">
+
+<div class="card">
+  <h2>📖 The Quest Book</h2>
+  <p>Turn your everyday tasks into magical adventures!</p>
+
+  <input id="questInput" placeholder="Write your next little quest...">
+
+  <button class="action" onclick="addQuest()">Add Quest +</button>
+
+  <div id="questList"></div>
+</div>
+
+<div class="card">
+  <h3>🏆 Quest Progress</h3>
+  <p id="questProgress">Your adventure is waiting!</p>
+</div>
+
+</section>
+
+<!-- FOCUS -->
+
+<section id="focus" class="page">
+
+<div class="card">
+  <h2>⏳ Enchanted Focus Room</h2>
+  <p>Choose a little focus session. You can take breaks whenever you need them!</p>
+
+  <div>
+    <button class="action" onclick="setTimer(5)">5 min</button>
+    <button class="action" onclick="setTimer(10)">10 min</button>
+    <button class="action" onclick="setTimer(15)">15 min</button>
+    <button class="action" onclick="setTimer(25)">25 min</button>
+  </div>
+
+  <div class="timer" id="timer">05:00</div>
+
+  <div style="text-align:center">
+    <button class="action" onclick="startTimer()">▶ Start</button>
+    <button class="action" onclick="pauseTimer()">⏸ Pause</button>
+    <button class="action" onclick="resetTimer()">↻ Reset</button>
+  </div>
+
+  <div class="result" id="focusMessage">
+    Pick your focus time, little fairy!
+  </div>
+</div>
+
+<div class="card">
+  <h3>🌷 Focus Tip</h3>
+  <p id="focusTip">Put away distractions and choose one tiny task to begin with.</p>
+  <button class="action" onclick="changeTip()">Another tip</button>
+</div>
+
+</section>
+
+<!-- BRAIN CLOUD -->
+
+<section id="cloud" class="page">
+
+<div class="card">
+  <h2>☁️ Brain Cloud</h2>
+  <p>A safe little space for your thoughts, ideas, reminders and random brain clouds.</p>
+
+  <textarea id="brainNotes" placeholder="Let your thoughts float here..."></textarea>
+
+  <button class="action" onclick="saveNotes()">Save my thoughts 💜</button>
+
+  <div class="result" id="noteMessage">Your thoughts can stay here.</div>
+</div>
+
+<div class="card">
+  <h3>💭 Thought of the moment</h3>
+  <p>Not every thought needs to become a task. Sometimes it's okay to just write it down.</p>
+</div>
+
+</section>
+
+<!-- MAGIC GARDEN -->
+
+<section id="garden" class="page">
+
+<div class="card">
+  <h2>🌸 Your Magic Garden</h2>
+  <p>Every completed quest earns you a little flower!</p>
+
+  <div class="garden" id="flowerGarden">
+    <span class="flower">🌱</span>
+  </div>
+
+  <p>Flowers collected: <b id="flowerCount">0</b></p>
+</div>
+
+<div class="card">
+  <h3>🌻 Garden Magic</h3>
+  <p>Keep completing your quests to grow your garden!</p>
+  <button class="action" onclick="gardenMessage()">Visit your garden</button>
+  <div class="result" id="gardenMessage"></div>
+</div>
+
+</section>
+
+<!-- DAILY PLANNER -->
+
+<section id="planner" class="page">
+
+<div class="card">
+  <h2>📅 Daily Planner</h2>
+  <p>Give your day a little structure.</p>
+
+  <label>Today's date</label>
+  <input type="date" id="plannerDate">
+
+  <label>My main goal</label>
+  <input id="mainGoal" placeholder="What's important today?">
+
+  <label>Morning plans</label>
+  <textarea id="morningPlan" placeholder="What would you like to do?"></textarea>
+
+  <label>Afternoon plans</label>
+  <textarea id="afternoonPlan" placeholder="Your afternoon ideas..."></textarea>
+
+  <label>Evening plans</label>
+  <textarea id="eveningPlan" placeholder="How would you like to end your day?"></textarea>
+
+  <button class="action" onclick="savePlanner()">Save my day 💜</button>
+  <div class="result" id="plannerMessage"></div>
+</div>
+
+</section>
+
+<!-- ACTIVITIES -->
+
+<section id="games" class="page">
+
+<div class="card">
+  <h2>🎮 Fairy Activities</h2>
+  <p>Little activities for when your brain needs a change of pace.</p>
+
+  <h3>🎲 Random Challenge</h3>
+  <p id="challenge">Tap below to discover a challenge!</p>
+  <button class="action" onclick="newChallenge()">Give me a challenge!</button>
+</div>
+
+<div class="card">
+  <h3>🧠 Memory Magic</h3>
+  <p>Remember these three magical objects:</p>
+  <h2 id="memoryObjects">🦋 🌙 ⭐</h2>
+  <button class="action" onclick="hideMemory()">Hide them!</button>
+  <button class="action" onclick="showMemory()">Show again</button>
+  <div class="result" id="memoryMessage"></div>
+</div>
+
+<div class="card">
+  <h3>🌈 Mood Check</h3>
+  <p>How is your day feeling?</p>
+  <button class="action" onclick="mood('Happy 😊')">😊 Happy</button>
+  <button class="action" onclick="mood('Calm 🌿')">🌿 Calm</button>
+  <button class="action" onclick="mood('Tired 🌙')">🌙 Tired</button>
+  <button class="action" onclick="mood('Overwhelmed ☁️')">☁️ Overwhelmed</button>
+  <div class="result" id="moodMessage">Your feelings are welcome here.</div>
+</div>
+
+<div class="card">
+  <h3>✨ Magical Breather</h3>
+  <p>Take a comfortable moment. Relax your shoulders, breathe naturally and give yourself a little pause.</p>
+  <button class="action" onclick="breathingMessage()">I'm taking a break</button>
+  <div class="result" id="breathMessage"></div>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+  Made with a little fairy dust and lots of love ✨<br>
+  FairyBrain © 2026
+</footer>
+
+<script>
+
+// SAVE DATA
+
+let data = JSON.parse(localStorage.getItem("fairyBrainData") || "{}");
+
+data.stars = data.stars || 0;
+data.quests = data.quests || [];
+data.flowers = data.flowers || 0;
+
+function saveData() {
+  localStorage.setItem("fairyBrainData",JSON.stringify(data));
+  updateDisplay();
+}
+
+function updateDisplay() {
+  document.getElementById("starCount").textContent=data.stars;
+  document.getElementById("homeStars").textContent=data.stars;
+  document.getElementById("homeQuests").textContent=
+    data.quests.filter(q=>q.done).length;
+  document.getElementById("homeFlowers").textContent=data.flowers;
+  document.getElementById("flowerCount").textContent=data.flowers;
+
+  let total=data.quests.length;
+  let done=data.quests.filter(q=>q.done).length;
+  document.getElementById("homeProgress").style.width=
+    (total ? done/total*100 : 0)+"%";
+
+  renderQuests();
+  renderGarden();
+}
+
+// NAVIGATION
+
+function showPage(id,button) {
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+}
+
+// LUMI
+
+const greetings=[
+  "Psst! You're doing better than you think. ✨",
+  "A tiny step is still a step, magical human!",
+  "I've sprinkled a little extra confidence on you today!",
+  "Guess what? You are officially today's favourite human.",
+  "No rush! Even fairies take breaks. 🧚",
+  "Today's mission: Be kind to yourself!",
+  "A little progress is still magical progress!"
+];
+
+function lumiGreeting() {
+  document.getElementById("lumiMessage").textContent=
+    greetings[Math.floor(Math.random()*greetings.length)];
+}
+
+// QUOTES
+
+const quotes=[
+  "You don't have to do everything at once. One little step is enough.",
+  "Progress doesn't have to be perfect.",
+  "Your pace is a perfectly valid pace.",
+  "You deserve breaks, kindness and patience.",
+  "Small beginnings can lead to wonderful things.",
+  "You are allowed to start again."
+];
+
+function newQuote() {
+  document.getElementById("dailyQuote").textContent=
+    quotes[Math.floor(Math.random()*quotes.length)];
+}
+
+// QUEST BOOK
+
+function addQuest() {
+  let input=document.getElementById("questInput");
+  let value=input.value.trim();
+
+  if(!value) return;
+
+  data.quests.push({text:value,done:false});
+  input.value="";
+  saveData();
+}
+
+function completeQuest(index) {
+  let quest=data.quests[index];
+
+  if(!quest.done) {
+    quest.done=true;
+    data.stars+=5;
+    data.flowers+=1;
+  } else {
+    quest.done=false;
+    data.stars=Math.max(0,data.stars-5);
+    data.flowers=Math.max(0,data.flowers-1);
+  }
+
+  saveData();
+}
+
+function deleteQuest(index) {
+  data.quests.splice(index,1);
+  saveData();
+}
+
+function renderQuests() {
+  let list=document.getElementById("questList");
+  list.innerHTML="";
+
+  data.quests.forEach((q,i)=>{
+    let item=document.createElement("div");
+    item.className="task"+(q.done?" done":"");
+
+    let check=document.createElement("input");
+    check.type="checkbox";
+    check.checked=q.done;
+    check.onchange=()=>completeQuest(i);
+
+    let span=document.createElement("span");
+    span.textContent=q.text;
+    span.style.flex="1";
+
+    let remove=document.createElement("button");
+    remove.className="action";
+    remove.textContent="✕";
+    remove.onclick=()=>deleteQuest(i);
+
+    item.append(check,span,remove);
+    list.appendChild(item);
+  });
+
+  let completed=data.quests.filter(q=>q.done).length;
+
+  document.getElementById("questProgress").textContent=
+    completed+" of "+data.quests.length+" quests completed! ✨";
+}
+
+// FOCUS TIMER
+
+let remaining=300;
+let timerInterval=null;
+
+function displayTimer() {
+  let min=Math.floor(remaining/60);
+  let sec=remaining%60;
+
+  document.getElementById("timer").textContent=
+    String(min).padStart(2,"0")+":"+String(sec).padStart(2,"0");
+}
+
+function setTimer(minutes) {
+  pauseTimer();
+  remaining=minutes*60;
+  displayTimer();
+  document.getElementById("focusMessage").textContent=
+    minutes+" minutes of gentle focus. You've got this!";
+}
+
+function startTimer() {
+  if(timerInterval!==null || remaining<=0) return;
+
+  timerInterval=setInterval(()=>{
+    remaining--;
+    displayTimer();
+
+    if(remaining<=0) {
+      pauseTimer();
+      document.getElementById("focusMessage").textContent=
+        "Wonderful! Your focus session is complete. ⭐";
+      data.stars+=3;
+      saveData();
+    }
+  },1000);
+}
+
+function pauseTimer() {
+  if(timerInterval!==null) {
+    clearInterval(timerInterval);
+    timerInterval=null;
+  }
+}
+
+function resetTimer() {
+  pauseTimer();
+  remaining=300;
+  displayTimer();
+  document.getElementById("focusMessage").textContent="Timer reset!";
+}
+
+const tips=[
+  "Choose just one task to begin with.",
+  "Keep a glass of water nearby.",
+  "Try putting distractions away for a little while.",
+  "Break a big task into smaller steps.",
+  "Remember that taking a break is okay."
+];
+
+function changeTip() {
+  document.getElementById("focusTip").textContent=
+    tips[Math.floor(Math.random()*tips.length)];
+}
+
+// BRAIN CLOUD
+
+let notes=document.getElementById("brainNotes");
+notes.value=localStorage.getItem("fairyBrainNotes")||"";
+
+function saveNotes() {
+  localStorage.setItem("fairyBrainNotes",notes.value);
+  document.getElementById("noteMessage").textContent=
+    "Your thoughts have been saved to your Brain Cloud! ☁️";
+}
+
+// MAGIC GARDEN
+
+function renderGarden() {
+  let garden=document.getElementById("flowerGarden");
+  garden.innerHTML="";
+
+  if(data.flowers===0) {
+    garden.innerHTML='<span class="flower">🌱</span>';
+  }
+
+  for(let i=0;i<data.flowers;i++) {
+    let flower=document.createElement("span");
+    flower.className="flower";
+    flower.textContent=["🌸","🌷","🌻","🌼","🌺"][i%5];
+    garden.appendChild(flower);
+  }
+}
+
+function gardenMessage() {
+  document.getElementById("gardenMessage").textContent=
+    data.flowers===0
+    ?"Your first flower is waiting for you. Complete a quest! 🌱"
+    :"Look at your beautiful garden! You've grown "+data.flowers+" flowers! 🌸";
+}
+
+// DAILY PLANNER
+
+let plannerFields=["plannerDate","mainGoal","morningPlan","afternoonPlan","eveningPlan"];
+
+let savedPlanner=JSON.parse(localStorage.getItem("fairyPlanner")||"{}");
+
+plannerFields.forEach(id=>{
+  if(savedPlanner[id]!==undefined) {
+    document.getElementById(id).value=savedPlanner[id];
+  }
+});
+
+if(!savedPlanner.plannerDate) {
+  document.getElementById("plannerDate").value=
+    new Date().toISOString().slice(0,10);
+}
+
+function savePlanner() {
+  let planner={};
+
+  plannerFields.forEach(id=>{
+    planner[id]=document.getElementById(id).value;
+  });
+
+  localStorage.setItem("fairyPlanner",JSON.stringify(planner));
+
+  document.getElementById("plannerMessage").textContent=
+    "Your magical day has been saved! 📅";
+}
+
+// ACTIVITIES
+
+const challenges=[
+  "Organise one tiny corner of your desk.",
+  "Write down three things you're grateful for.",
+  "Read a page of your favourite book.",
+  "Take a little break from your screen.",
+  "Complete one small task you've been postponing.",
+  "Draw something completely imaginary.",
+  "Write down one thing you are proud of.",
+  "Tidy up five things around you."
+];
+
+function newChallenge() {
+  document.getElementById("challenge").textContent=
+    challenges[Math.floor(Math.random()*challenges.length)];
+}
+
+const memory="🦋 🌙 ⭐";
+
+function hideMemory() {
+  document.getElementById("memoryObjects").textContent="❔ ❔ ❔";
+  document.getElementById("memoryMessage").textContent=
+    "Try remembering the three objects!";
+}
+
+function showMemory() {
+  document.getElementById("memoryObjects").textContent=memory;
+  document.getElementById("memoryMessage").textContent=
+    "There they are! How many did you remember?";
+}
+
+function mood(value) {
+  document.getElementById("moodMessage").textContent=
+    "Today's mood: "+value+". Thanks for checking in with yourself. 💜";
+}
+
+function breathingMessage() {
+  document.getElementById("breathMessage").textContent=
+    "Take your time. Breathe comfortably, relax and enjoy a little quiet moment. 🌿";
+}
+
+// INITIALISE
+
+updateDisplay();
+displayTimer();
+
+</script>
+
+</body>
+</html>
